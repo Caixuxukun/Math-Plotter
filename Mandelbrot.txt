@@ -1,0 +1,13 @@
+float zr = 0.0;
+float zi = 0.0;
+float cr = x;
+float ci = y;
+float i = 0.0;
+float maxIter = 100.0 - (log(scale) / log(10.0)) * 50.0;
+while((zr*zr+zi*zi <= 4.0) && (i<maxIter)){
+    float tmp = zr*zr-zi*zi+cr;
+    zi = 2.0*zr*zi+ci;
+    zr=tmp;
+    i++;
+}
+float value = (i>=maxIter) ? 0.0: (i + 1.0 - log(log(zr*zr+zi*zi)/2.0)/log(2.0))/maxIter;
